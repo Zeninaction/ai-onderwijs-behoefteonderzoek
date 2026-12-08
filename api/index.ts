@@ -70,7 +70,8 @@ export function handler(demo?: {read: ReadStore; write: WriteStore}) {
     res.setHeader('Content-Type','application/json; charset=utf-8');
     const send = (data: unknown, status = 200) => { res.statusCode = status; res.end(JSON.stringify(data)); };
     try {
-      const path = new URL(req.url ?? '/', 'http://localhost').pathname.replace(/^\/api\//,'');
+      const url = new URL(req.url ?? '/', 'http://localhost');
+      const path = url.searchParams.get('operation') ?? url.pathname.replace(/^\/api\//,'');
       const method = req.method;
       const env = process.env;
       const client = !demo && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY
@@ -81,7 +82,7 @@ export function handler(demo?: {read: ReadStore; write: WriteStore}) {
         return result.data;
       };
       const store = demo?.read();
-      const settings = store?.settings ?? db(await client!.from('survey_settings').select('config').eq('id',1).single()).config as Settings;
+      const settings = store?.settings ?? db(await client!.from('survey_settings').select('config').eq('id',1).single())!.config as Settings;
       const getVersion = async (id: number) => store ? store.versions.find(v => v.id === id) :
         db(await client!.from('survey_versions').select('id,questions').eq('id',id).maybeSingle()) as Version | null;
       const token = req.headers.authorization?.replace(/^Bearer /,'') ?? '';
@@ -173,12 +174,12 @@ export function handler(demo?: {read: ReadStore; write: WriteStore}) {
         for (let offset=0;;offset+=500) {
           const page = db(await client!.from('survey_responses').select('*').gte('submitted_at',cutoff).order('submitted_at',{ascending:false}).order('id').range(offset,offset+499));
           responses.push(...page as Response[]);
-          if (page.length < 500) break;
+          if (!page || page.length < 500) break;
         }
         for (let offset=0;;offset+=500) {
           const page = db(await client!.from('survey_versions').select('id,questions').order('id').range(offset,offset+499));
           versions.push(...page as Version[]);
-          if (page.length < 500) break;
+          if (!page || page.length < 500) break;
         }
         return send({settings,versions,responses});
       }
