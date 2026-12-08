@@ -1,4 +1,4 @@
-import initial from './questions.json';
+import initial from './questions.json' with {type:'json'};
 
 export type Option = { id: string; label: string };
 export type Question = {
@@ -34,7 +34,7 @@ export function visible(q: Question, a: Answers) {
 }
 export function questionFor(q: Question, a: Answers): Question {
   if (q.id !== 'deelname_reden' || a.deelname?.value !== '3') return q;
-  return { ...q, title: q.alternateTitle || q.title, options: q.options?.filter(o => !['3','13'].includes(o.id)) };
+  return { ...q, title: q.alternateTitle || q.title, options: q.options?.filter(o => !['3','4','5','6','13'].includes(o.id)) };
 }
 export const isOther = (o: Option) => o.label.trim().toLowerCase() === 'anders';
 export const exclusive = (o: Option) => /^(geen van bovenstaande|niets houdt mij tegen|geen voorkeur)$/i.test(o.label);

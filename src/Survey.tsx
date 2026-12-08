@@ -9,7 +9,7 @@ import hero from './hero.webp';
 
 const privacyHint = 'Vermeld geen persoonsgegevens van leerlingen, studenten of collega’s.';
 export const Brand = ({survey}: {survey?:Survey}) => <Link className="brand" to="/" aria-label="AI in het onderwijs, naar startpagina">
-  {survey?.settings.logo ? <img className="brand-logo" src={survey.settings.logo} alt={survey.settings.organization || 'Organisatielogo'} /> : <span className="brand-mark"><Sparkles size={21}/></span>}
+  {survey?.settings.logo ? <img className="brand-logo" referrerPolicy="no-referrer" src={survey.settings.logo} alt={survey.settings.organization || 'Organisatielogo'} /> : <span className="brand-mark"><Sparkles size={21}/></span>}
   <span>AI in het <strong>onderwijs</strong><small>BEHOEFTEONDERZOEK</small></span>
 </Link>;
 export function Footer({survey}:{survey:Survey}) {
@@ -33,13 +33,13 @@ export function Welcome({survey}:{survey:Survey}) {
         <a className="intro-link" href="#over">Over het onderzoek <ArrowDown size={15}/></a>
       </div>
       <figure className="hero-figure"><img src={hero} alt="Twee onderwijsprofessionals werken samen aan een laptop"/><div className="hero-tint"/>
-        <figcaption><span className="caption-icon"><Sparkles size={22}/></span><span>Samen ontdekken<small>De mogelijkheden van AI in jouw onderwijspraktijk.</small></span></figcaption>
+        <figcaption><span className="caption-icon"><Sparkles size={22}/></span><span>Samen ontdekken<small>Primair onderwijs · Voortgezet onderwijs · MBO</small></span></figcaption>
         <div className="hero-dots" aria-hidden="true"/>
       </figure>
     </div>
     <div className="shell"><div className="feature-strip">
       <div><span className="feature-icon"><Clock3 size={22}/></span><span><strong>5–8 minuten</strong><small>Vul in op jouw moment</small></span></div>
-      <div><span className="feature-icon"><ShieldCheck size={22}/></span><span><strong>Volledig anoniem</strong><small>Geen account nodig</small></span></div>
+      <div><span className="feature-icon"><ShieldCheck size={22}/></span><span><strong>Anoniem invullen</strong><small>Geen account nodig</small></span></div>
       <div><span className="feature-icon purple"><MessagesSquare size={22}/></span><span><strong>Jouw perspectief telt</strong><small>Geen goede of foute antwoorden</small></span></div>
     </div></div>
     <section className="about" id="over"><div className="shell about-grid">

@@ -27,7 +27,7 @@ export function FilterControls({questions,versions,filters,setFilters,total}:{qu
       {filterFields.map(id=>{
         const q=questions.find(q=>q.id===id);
         if (!q) return null;
-        return <label key={id} className="text-field">{q.label}<select value={filters[id]??''} onChange={e=>set(id,e.target.value)}><option value="">Alle</option>{q.kind==='scale' ? scale.map(n=><option key={n}>{n}</option>) : q.options?.map(o=><option key={o.id} value={o.id}>{o.label}</option>)}</select></label>;
+        return <label key={id} className="text-field">{q.label}<select aria-label={q.label} value={filters[id]??''} onChange={e=>set(id,e.target.value)}><option value="">Alle</option>{q.kind==='scale' ? scale.map(n=><option key={n}>{n}</option>) : q.options?.map(o=><option key={o.id} value={o.id}>{o.label}</option>)}</select></label>;
       })}
       <label className="text-field">Vanaf<input type="date" value={filters.from??''} onChange={e=>set('from',e.target.value)}/></label>
       <label className="text-field">Tot en met<input type="date" value={filters.to??''} onChange={e=>set('to',e.target.value)}/></label>

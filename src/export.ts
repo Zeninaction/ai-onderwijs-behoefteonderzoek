@@ -20,16 +20,13 @@ export function download(data:Blob|string,name:string) {
 export async function exportFile(rows:RecordSet,format:'csv'|'json'|'xlsx',name:string) {
   if (format==='csv') return download(new Blob([csv(rows)],{type:'text/csv;charset=utf-8'}),name+'.csv');
   if (format==='json') return download(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}),name+'.json');
-  const {default:Excel}=await import('exceljs');
-  const workbook=new Excel.Workbook();
-  const sheet=workbook.addWorksheet('Onderzoek');
+  const {default:writeXlsx}=await import('write-excel-file/universal-single-thread');
   const headers=[...new Set(rows.flatMap(r=>Object.keys(r)))];
-  sheet.addRow(headers.map(safeCell)).font={bold:true};
-  sheet.views=[{state:'frozen',ySplit:1}];
-  for (const row of rows) sheet.addRow(headers.map(h=>safeCell(row[h])));
-  sheet.columns.forEach(column=>{column.width=28;});
-  const data=await workbook.xlsx.writeBuffer();
-  download(new Blob([new Uint8Array(data)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),name+'.xlsx');
+  const headerRow=headers.length ? headers.map(value=>({value:String(safeCell(value)),type:String,fontWeight:'bold' as const})) :
+    [{value:'Geen gegevens in deze selectie',type:String,fontWeight:'bold' as const}];
+  const sheet=[headerRow,...rows.map(row=>headers.map(h=>safeCell(row[h])))];
+  const blob=await writeXlsx(sheet,{sheet:'Onderzoek',columns:headerRow.map(()=>({width:29})),stickyRowsCount:1}).toBlob();
+  download(blob,name+'.xlsx');
 }
 export function chartPng(title:string,points:Point[],subtitle:string) {
   const canvas=document.createElement('canvas');

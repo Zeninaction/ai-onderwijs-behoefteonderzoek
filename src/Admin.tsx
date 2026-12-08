@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import type {FormEvent} from 'react';
 import {Link,NavLink,useLocation,useNavigate} from 'react-router-dom';
-import {BarChart3,CalendarDays,ChartNoAxesCombined,ClipboardList,Download,GraduationCap,LayoutDashboard,Lightbulb,LogOut,MessageCircle,Settings,Share2,Shield,Users,Workflow} from 'lucide-react';
+import {BarChart3,CalendarDays,ChartNoAxesCombined,ClipboardList,Download,GraduationCap,LayoutDashboard,Lightbulb,LogOut,MessageCircle,RefreshCw,Settings,Share2,Shield,Users,Workflow} from 'lucide-react';
 import {Brand,Header} from './Survey';
 import {Analysis,Dashboard,FilterControls,Report,allQuestions} from './Dashboard';
 import {Exports,OpenAnswers,Responses,SettingsEditor,Share} from './AdminTools';
@@ -50,9 +50,9 @@ export default function Admin({survey,refreshSurvey}:{survey:Survey;refreshSurve
     catch(e){if(e instanceof ApiError&&[401,403].includes(e.status))clear();else setError(message(e));}
   };
   useEffect(()=>{if(token) void reload();},[token]);
-  useEffect(()=>{if(!token&&loc.pathname.startsWith('/admin'))navigate('/login',{replace:true});},[token,loc.pathname,navigate]);
+  useEffect(()=>{if(!token&&loc.pathname.startsWith('/admin'))navigate('/login',{replace:true});if(token&&loc.pathname==='/login')navigate('/admin',{replace:true});},[token,loc.pathname,navigate]);
   const rows=useMemo(()=>filterRows(data?.responses??[],filters),[data,filters]);
-  const questions=useMemo(()=>data?allQuestions(data):[],[data]);
+  const questions=useMemo(()=>data ? data.versions.find(v=>String(v.id)===filters.version)?.questions ?? allQuestions(data) : [],[data,filters.version]);
   if(!token) return <Login survey={survey} onLogin={value=>{sessionStorage.setItem(tokenKey,value);setToken(value);navigate('/admin',{replace:true});}}/>;
   if(!data) return <><Header survey={survey}/><main id="main" className="shell centered" role={error?'alert':'status'}>{error||'Dashboard laden…'}{error&&<button className="button primary" onClick={reload}>Opnieuw proberen</button>}</main></>;
   let content;
@@ -67,7 +67,7 @@ export default function Admin({survey,refreshSurvey}:{survey:Survey;refreshSurve
   }
   return <><div className="admin-layout"><aside className="sidebar"><Brand survey={survey}/><nav aria-label="Beheeromgeving">{menu.map(([key,label,Icon])=><NavLink key={key} to={'/admin'+(key?'/'+key:'')} end={!key}><Icon size={17}/>{label}</NavLink>)}</nav>
     <button className="logout" onClick={async()=>{try{await api('logout',{},token);}finally{clear();}}}><LogOut size={17}/> Uitloggen</button></aside>
-    <main className="admin-main" id="main"><header className="admin-head"><div><h1>{section==='delen'?'Onderzoek delen':row?.[1]??'Beheer'}</h1><p className="muted">{data.settings.title} · vragenlijstversie {data.settings.active_version}</p></div><Link className="button secondary" to="/">Bekijk onderzoek</Link></header>
+    <main className="admin-main" id="main"><header className="admin-head"><div><h1>{section==='delen'?'Onderzoek delen':row?.[1]??'Beheer'}</h1><p className="muted">{data.settings.title} · vragenlijstversie {data.settings.active_version}</p></div><div className="row"><button className="button secondary" onClick={()=>void reload()}><RefreshCw size={16}/> Vernieuwen</button><Link className="button secondary" to="/">Bekijk onderzoek</Link></div></header>
     {error&&<p className="error" role="alert">{error}</p>}
     {!['instellingen','delen'].includes(section)&&<FilterControls questions={questions} versions={data.versions} filters={filters} setFilters={setFilters} total={rows.length}/>}
     {content}</main></div>

@@ -1,15 +1,19 @@
 import {createClient} from '@supabase/supabase-js';
 import {createHmac, randomUUID} from 'node:crypto';
 import type {IncomingMessage, ServerResponse} from 'node:http';
-import {defaults, initialQuestions, openNow, validate} from '../src/model';
-import type {Question, Response, Settings, Version} from '../src/model';
+import {defaults, initialQuestions, openNow, validate} from '../src/model.ts';
+import type {Question, Response, Settings, Version} from '../src/model.ts';
 
 type Store = { settings: Settings; versions: Version[]; responses: Response[] };
 type ReadStore = () => Store;
 type WriteStore = (store: Store) => void;
 export const emptyStore = (): Store => ({settings: structuredClone(defaults), versions: [{id:1, questions: initialQuestions}], responses: []});
 class HttpError extends Error {
-  constructor(public status: number, message: string) {super(message);}
+  readonly status:number;
+  constructor(status:number,message:string) {
+    super(message);
+    this.status=status;
+  }
 }
 function fail(status: number, message: string): never {throw new HttpError(status,message);}
 async function payload(req: IncomingMessage) {
@@ -76,7 +80,7 @@ export function handler(demo?: {read: ReadStore; write: WriteStore}) {
       const env = process.env;
       const client = !demo && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY
         ? createClient(env.SUPABASE_URL,env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}}) : null;
-      if (!demo && !client) fail(503,'De onderzoeksdatabase is nog niet geconfigureerd.');
+      if (!demo && (!client || !env.SUPABASE_ANON_KEY)) fail(503,'De onderzoeksdatabase is nog niet geconfigureerd.');
       const db = <T>(result: {data: T; error: unknown}): T => {
         if (result.error) fail(503,'De database is tijdelijk niet beschikbaar.');
         return result.data;
@@ -109,7 +113,7 @@ export function handler(demo?: {read: ReadStore; write: WriteStore}) {
         const existing = store ? store.responses.find(r => r.id === body.id) :
           db(await client!.from('survey_responses').select('id').eq('id',body.id).maybeSingle());
         if (existing) return send({id:body.id});
-        await loginRate('submit',30);
+        await loginRate('submit',120);
         if (!openNow(settings)) fail(409,'Dit onderzoek is gesloten.');
         const version = body.version_id <= settings.active_version ? await getVersion(body.version_id) : null;
         if (!version) return fail(409,'De vragenlijst is gewijzigd. Vernieuw de pagina.');
