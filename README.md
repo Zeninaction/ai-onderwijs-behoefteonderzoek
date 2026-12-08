@@ -79,3 +79,8 @@ npm run build
 ```
 
 Op een computer met Chromium kun je `CHROMIUM_PATH=/pad/naar/chromium npm run test:browser` gebruiken. De SQL-test draait met een lokale PostgreSQL-engine. Zie `PROJECT_STATUS.md` voor de uitgevoerde controles en de nog benodigde externe stappen.
+
+## Projectdocumentatie
+
+- [Volledige oorspronkelijke bouwopdracht](docs/BOUWOPDRACHT.md)
+- [Huidige projectstatus en testresultaten](PROJECT_STATUS.md)

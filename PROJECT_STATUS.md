@@ -24,10 +24,13 @@ De geautomatiseerde databasecontrole draait op PGlite met de migraties en testro
 
 ## Nog extern in te richten
 
-- GitHub-repository koppelen en de lokale commits pushen met toestemming.
 - Supabase-project, Auth-account, SQL-migraties, cronregistratie voor de bewaartermijn, providerinstellingen en omgevingsvariabelen instellen.
 - Vercel koppelen, publieke URL instellen, en in die combinatie de echte aanmelding, inzending en heropening controleren. De publieke deployment en die cloudintegratietest vereisen toegang tot de gekozen diensten.
 - Organisatienaam, aanspreekpunt, logo, privacytekst en bewaartermijn invullen en beoordelen vóór verspreiding. WCAG 2.2 AA is het ontwikkeldoel. Een onafhankelijke conformiteitsaudit is nog niet uitgevoerd.
+
+## GitHub-overdracht
+
+De broncode, de volledige oorspronkelijke opdracht en de lokale ontwikkelgeschiedenis zijn opgenomen op branch `main` van [Zeninaction/ai-onderwijs-behoefteonderzoek](https://github.com/Zeninaction/ai-onderwijs-behoefteonderzoek). De repository is openbaar. De productiesleutels en lokale demo-inzendingen worden buiten Git bewaard.
 
 ## Verder ontwikkelen
 
