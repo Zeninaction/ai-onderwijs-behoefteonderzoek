@@ -1,0 +1,723 @@
+[
+  {
+    "id": "sector",
+    "number": "1",
+    "label": "Onderwijssector",
+    "title": "In welk onderwijs ben je werkzaam?",
+    "kind": "single",
+    "required": true,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "PO – Primair onderwijs"
+      },
+      {
+        "id": "1",
+        "label": "VO – Voortgezet onderwijs"
+      },
+      {
+        "id": "2",
+        "label": "MBO – Middelbaar beroepsonderwijs"
+      },
+      {
+        "id": "3",
+        "label": "Anders"
+      }
+    ]
+  },
+  {
+    "id": "niveau",
+    "number": "2",
+    "label": "Huidige situatie",
+    "title": "Waar sta jij momenteel met AI?",
+    "kind": "single",
+    "required": true,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "Ik weet er nog weinig van"
+      },
+      {
+        "id": "1",
+        "label": "Ik ben nieuwsgierig, maar gebruik het nauwelijks"
+      },
+      {
+        "id": "2",
+        "label": "Ik gebruik AI regelmatig voor eenvoudige taken"
+      },
+      {
+        "id": "3",
+        "label": "Ik ontwikkel zelf lesmateriaal en toepassingen"
+      },
+      {
+        "id": "4",
+        "label": "Ik experimenteer met geavanceerde AI-toepassingen"
+      },
+      {
+        "id": "5",
+        "label": "Ik help anderen binnen mijn organisatie met AI"
+      }
+    ]
+  },
+  {
+    "id": "ondersteuning_omvang",
+    "number": "3A",
+    "label": "Behoefte aan ondersteuning",
+    "title": "In welke mate heb je behoefte aan ondersteuning bij het toepassen van AI binnen jouw onderwijs?",
+    "kind": "scale",
+    "required": true,
+    "active": true,
+    "minLabel": "0 = Geen behoefte",
+    "maxLabel": "10 = Veel behoefte"
+  },
+  {
+    "id": "ondersteuning",
+    "number": "3B",
+    "label": "Gewenste ondersteuning",
+    "title": "Welke ondersteuning zou jou verder helpen?",
+    "kind": "multi",
+    "required": false,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "Leren werken met AI-tools"
+      },
+      {
+        "id": "1",
+        "label": "Begeleiding bij het ontwikkelen van eigen toepassingen"
+      },
+      {
+        "id": "2",
+        "label": "Hulp bij concrete onderwijsvraagstukken"
+      },
+      {
+        "id": "3",
+        "label": "Technische ondersteuning"
+      },
+      {
+        "id": "4",
+        "label": "Ondersteuning bij privacy en wetgeving"
+      },
+      {
+        "id": "5",
+        "label": "Ondersteuning bij het implementeren van AI binnen mijn school"
+      },
+      {
+        "id": "6",
+        "label": "Collega's leren werken met AI"
+      },
+      {
+        "id": "7",
+        "label": "Persoonlijke begeleiding"
+      },
+      {
+        "id": "8",
+        "label": "Ondersteuning bij het ontwikkelen van AI-beleid"
+      },
+      {
+        "id": "9",
+        "label": "Samen experimenteren en ontwikkelen"
+      },
+      {
+        "id": "10",
+        "label": "Anders"
+      }
+    ],
+    "note": "Welke andere ondersteuning heb je nodig? Licht eventueel je antwoord toe."
+  },
+  {
+    "id": "inspiratie_omvang",
+    "number": "3C",
+    "label": "Behoefte aan inspiratie",
+    "title": "In welke mate heb je behoefte aan inspiratie over de mogelijkheden van AI binnen het onderwijs?",
+    "kind": "scale",
+    "required": true,
+    "active": true,
+    "minLabel": "0 = Geen behoefte",
+    "maxLabel": "10 = Veel behoefte"
+  },
+  {
+    "id": "inspiratie",
+    "number": "3D",
+    "label": "Gewenste inspiratie",
+    "title": "Waarover zou je graag geïnspireerd willen worden?",
+    "kind": "multi",
+    "required": false,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "Nieuwe AI-tools en ontwikkelingen"
+      },
+      {
+        "id": "1",
+        "label": "Praktijkvoorbeelden van andere scholen"
+      },
+      {
+        "id": "2",
+        "label": "Vernieuwende vormen van onderwijs"
+      },
+      {
+        "id": "3",
+        "label": "Mogelijkheden die ik zelf nog niet ken"
+      },
+      {
+        "id": "4",
+        "label": "Voorbeelden van apps, games en interactieve leermiddelen"
+      },
+      {
+        "id": "5",
+        "label": "Manieren om werkdruk te verminderen"
+      },
+      {
+        "id": "6",
+        "label": "De toekomst van AI en onderwijs"
+      },
+      {
+        "id": "7",
+        "label": "Ervaringen en ideeën van andere onderwijsprofessionals"
+      },
+      {
+        "id": "8",
+        "label": "Inspirerende toepassingen binnen mijn eigen vakgebied"
+      },
+      {
+        "id": "9",
+        "label": "Anders"
+      }
+    ],
+    "note": "Waarover zou jij nog meer geïnspireerd willen worden?"
+  },
+  {
+    "id": "belemmeringen",
+    "number": "4",
+    "label": "Belemmeringen",
+    "title": "Wat houdt jou momenteel tegen om meer met AI te doen?",
+    "kind": "multi",
+    "required": false,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "Gebrek aan tijd"
+      },
+      {
+        "id": "1",
+        "label": "Gebrek aan kennis en vaardigheden"
+      },
+      {
+        "id": "2",
+        "label": "Ik weet niet waar ik moet beginnen"
+      },
+      {
+        "id": "3",
+        "label": "Onduidelijkheid over privacy en wetgeving"
+      },
+      {
+        "id": "4",
+        "label": "Gebrek aan faciliteiten of licenties"
+      },
+      {
+        "id": "5",
+        "label": "Onvoldoende steun vanuit mijn organisatie"
+      },
+      {
+        "id": "6",
+        "label": "Ik zie onvoldoende meerwaarde"
+      },
+      {
+        "id": "7",
+        "label": "De ontwikkelingen gaan te snel"
+      },
+      {
+        "id": "8",
+        "label": "Ik weet niet welke toepassingen betrouwbaar zijn"
+      },
+      {
+        "id": "9",
+        "label": "Ik kan zelfstandig voldoende leren"
+      },
+      {
+        "id": "10",
+        "label": "Niets houdt mij tegen"
+      },
+      {
+        "id": "11",
+        "label": "Anders"
+      }
+    ],
+    "note": "Beschrijf waar jij tegenaan loopt of licht je antwoord toe."
+  },
+  {
+    "id": "interesse",
+    "number": "5",
+    "label": "Inhoudelijke interesse",
+    "title": "Waar zou jij meer over willen leren, mee willen experimenteren of in willen ontwikkelen?",
+    "kind": "multi",
+    "required": false,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "Lesmateriaal en werkbladen ontwikkelen"
+      },
+      {
+        "id": "1",
+        "label": "Interactieve apps en games bouwen"
+      },
+      {
+        "id": "2",
+        "label": "AI inzetten voor differentiatie"
+      },
+      {
+        "id": "3",
+        "label": "Werkdruk verminderen"
+      },
+      {
+        "id": "4",
+        "label": "Toetsen en feedback"
+      },
+      {
+        "id": "5",
+        "label": "AI-geletterdheid bij leerlingen en studenten"
+      },
+      {
+        "id": "6",
+        "label": "AI-assistenten en agents bouwen"
+      },
+      {
+        "id": "7",
+        "label": "Privacy, ethiek en wetgeving"
+      },
+      {
+        "id": "8",
+        "label": "AI-beleid binnen de school"
+      },
+      {
+        "id": "9",
+        "label": "Beeld, video en audio genereren"
+      },
+      {
+        "id": "10",
+        "label": "Nieuwe AI-tools ontdekken"
+      },
+      {
+        "id": "11",
+        "label": "Onderwijs vernieuwen met AI"
+      },
+      {
+        "id": "12",
+        "label": "AI inzetten binnen mijn eigen vakgebied"
+      },
+      {
+        "id": "13",
+        "label": "Geen van bovenstaande"
+      },
+      {
+        "id": "14",
+        "label": "Anders"
+      }
+    ],
+    "limit": 3,
+    "note": "Welke onderwerpen mis je? Wat zou je zelf graag willen ontdekken of ontwikkelen?"
+  },
+  {
+    "id": "werkvorm",
+    "number": "6",
+    "label": "Gewenste werkvorm",
+    "title": "Welke vorm heeft voor jou de meeste waarde?",
+    "kind": "multi",
+    "required": false,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "Inspiratiesessie met nieuwe mogelijkheden"
+      },
+      {
+        "id": "1",
+        "label": "Praktische workshop waarin ik iets maak"
+      },
+      {
+        "id": "2",
+        "label": "Open AI-lab waarin ik eigen vragen meeneem"
+      },
+      {
+        "id": "3",
+        "label": "Samen met anderen experimenteren"
+      },
+      {
+        "id": "4",
+        "label": "Verdiepende masterclass"
+      },
+      {
+        "id": "5",
+        "label": "Individuele ondersteuning"
+      },
+      {
+        "id": "6",
+        "label": "Ondersteuning op mijn eigen school"
+      },
+      {
+        "id": "7",
+        "label": "Korte online bijeenkomsten"
+      },
+      {
+        "id": "8",
+        "label": "Online kennisbank met voorbeelden"
+      },
+      {
+        "id": "9",
+        "label": "Een netwerk waarin we kennis en ervaringen delen"
+      },
+      {
+        "id": "10",
+        "label": "Demonstraties van concrete toepassingen"
+      },
+      {
+        "id": "11",
+        "label": "Samen met andere scholen iets ontwikkelen"
+      },
+      {
+        "id": "12",
+        "label": "Geen van bovenstaande"
+      },
+      {
+        "id": "13",
+        "label": "Anders"
+      }
+    ],
+    "note": "Beschrijf jouw ideale werkvorm of bijeenkomst."
+  },
+  {
+    "id": "deelname",
+    "number": "7A",
+    "label": "Eerdere deelname",
+    "title": "Heb je eerder deelgenomen aan een van onze AI-bijeenkomsten?",
+    "kind": "single",
+    "required": true,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "Ja, meerdere keren"
+      },
+      {
+        "id": "1",
+        "label": "Ja, één keer"
+      },
+      {
+        "id": "2",
+        "label": "Nee, maar ik ken de bijeenkomsten"
+      },
+      {
+        "id": "3",
+        "label": "Nee, ik kende de bijeenkomsten nog niet"
+      }
+    ]
+  },
+  {
+    "id": "deelname_reden",
+    "number": "7B",
+    "label": "Redenen voor niet-deelname",
+    "title": "Wat maakt dat je niet of minder vaak deelneemt aan onze AI-bijeenkomsten?",
+    "kind": "multi",
+    "required": false,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "Het tijdstip komt niet uit"
+      },
+      {
+        "id": "1",
+        "label": "De locatie of reistijd"
+      },
+      {
+        "id": "2",
+        "label": "Te hoge werkdruk"
+      },
+      {
+        "id": "3",
+        "label": "Ik ben onvoldoende op de hoogte"
+      },
+      {
+        "id": "4",
+        "label": "Het aanbod is te eenvoudig"
+      },
+      {
+        "id": "5",
+        "label": "Het aanbod is te ingewikkeld"
+      },
+      {
+        "id": "6",
+        "label": "De inhoud sluit onvoldoende aan"
+      },
+      {
+        "id": "7",
+        "label": "Ik leer liever zelfstandig"
+      },
+      {
+        "id": "8",
+        "label": "Ik heb inmiddels voldoende kennis"
+      },
+      {
+        "id": "9",
+        "label": "Ik volg ergens anders AI-activiteiten"
+      },
+      {
+        "id": "10",
+        "label": "Ik heb andere prioriteiten"
+      },
+      {
+        "id": "11",
+        "label": "Ik krijg onvoldoende tijd vanuit mijn organisatie"
+      },
+      {
+        "id": "12",
+        "label": "Ik heb geen behoefte aan bijeenkomsten"
+      },
+      {
+        "id": "13",
+        "label": "Ik neem al regelmatig deel"
+      },
+      {
+        "id": "14",
+        "label": "Anders"
+      }
+    ],
+    "note": "Andere reden of toelichting.",
+    "alternateTitle": "Wat zou jou kunnen tegenhouden om deel te nemen aan een AI-bijeenkomst?"
+  },
+  {
+    "id": "behoefte",
+    "number": "8A",
+    "label": "Behoefte aan bijeenkomsten",
+    "title": "Heb je op dit moment behoefte aan bijeenkomsten over AI in het onderwijs?",
+    "kind": "single",
+    "required": true,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "Ja, zeker"
+      },
+      {
+        "id": "1",
+        "label": "Ja, afhankelijk van de inhoud"
+      },
+      {
+        "id": "2",
+        "label": "Misschien, afhankelijk van de vorm en het moment"
+      },
+      {
+        "id": "3",
+        "label": "Nee, ik heb op dit moment geen behoefte"
+      },
+      {
+        "id": "4",
+        "label": "Nee, ik leer liever op een andere manier"
+      },
+      {
+        "id": "5",
+        "label": "Ik weet het nog niet"
+      }
+    ],
+    "note": "Wil je jouw antwoord toelichten?"
+  },
+  {
+    "id": "duur",
+    "number": "8B",
+    "label": "Tijdsinvestering",
+    "title": "Hoeveel tijd zou je willen investeren in een AI-bijeenkomst?",
+    "kind": "single",
+    "required": true,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "30 minuten"
+      },
+      {
+        "id": "1",
+        "label": "1 uur"
+      },
+      {
+        "id": "2",
+        "label": "1,5 uur"
+      },
+      {
+        "id": "3",
+        "label": "2 uur"
+      },
+      {
+        "id": "4",
+        "label": "Een dagdeel"
+      },
+      {
+        "id": "5",
+        "label": "Een volledige dag"
+      },
+      {
+        "id": "6",
+        "label": "Geen behoefte aan bijeenkomsten"
+      }
+    ]
+  },
+  {
+    "id": "tijd",
+    "number": "8C",
+    "label": "Tijdstip",
+    "title": "Welk moment komt jou het beste uit?",
+    "kind": "multi",
+    "required": false,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "Ochtend"
+      },
+      {
+        "id": "1",
+        "label": "Middag"
+      },
+      {
+        "id": "2",
+        "label": "Direct na schooltijd"
+      },
+      {
+        "id": "3",
+        "label": "Avond"
+      },
+      {
+        "id": "4",
+        "label": "Tijdens een studiedag"
+      },
+      {
+        "id": "5",
+        "label": "Geen voorkeur"
+      }
+    ]
+  },
+  {
+    "id": "locatie",
+    "number": "8D",
+    "label": "Locatie",
+    "title": "Waar zou je het liefst deelnemen?",
+    "kind": "multi",
+    "required": false,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "Op mijn eigen school"
+      },
+      {
+        "id": "1",
+        "label": "Op een centrale locatie in de regio"
+      },
+      {
+        "id": "2",
+        "label": "Bij een innovatielab"
+      },
+      {
+        "id": "3",
+        "label": "Bij andere scholen"
+      },
+      {
+        "id": "4",
+        "label": "Online"
+      },
+      {
+        "id": "5",
+        "label": "Een combinatie van fysiek en online"
+      },
+      {
+        "id": "6",
+        "label": "Geen voorkeur"
+      }
+    ]
+  },
+  {
+    "id": "frequentie",
+    "number": "8E",
+    "label": "Frequentie",
+    "title": "Hoe vaak zou je willen deelnemen aan AI-activiteiten?",
+    "kind": "single",
+    "required": true,
+    "active": true,
+    "options": [
+      {
+        "id": "0",
+        "label": "Wekelijks"
+      },
+      {
+        "id": "1",
+        "label": "Eens per twee weken"
+      },
+      {
+        "id": "2",
+        "label": "Eens per maand"
+      },
+      {
+        "id": "3",
+        "label": "Eens per kwartaal"
+      },
+      {
+        "id": "4",
+        "label": "Enkele keren per jaar"
+      },
+      {
+        "id": "5",
+        "label": "Alleen wanneer een onderwerp mij aanspreekt"
+      },
+      {
+        "id": "6",
+        "label": "Geen behoefte"
+      }
+    ]
+  },
+  {
+    "id": "aanbod",
+    "number": "9",
+    "label": "Jouw ideale aanbod",
+    "title": "Stel dat wij morgen iets voor jou kunnen organiseren of ontwikkelen op het gebied van AI. Wat zou dat dan zijn?",
+    "kind": "text",
+    "required": false,
+    "active": true,
+    "placeholder": "Denk niet alleen vanuit ons huidige aanbod. Alles is mogelijk."
+  },
+  {
+    "id": "intentie",
+    "number": "10A",
+    "label": "Deelname-intentie",
+    "title": "Als wij een bijeenkomst organiseren die volledig aansluit bij jouw behoefte, hoe waarschijnlijk is het dan dat je deelneemt?",
+    "kind": "scale",
+    "required": true,
+    "active": true,
+    "minLabel": "0 = Zeer onwaarschijnlijk",
+    "maxLabel": "10 = Zeer waarschijnlijk"
+  },
+  {
+    "id": "prioriteit",
+    "number": "10B",
+    "label": "Prioriteit",
+    "title": "Wat zouden wij moeten organiseren waarvoor jij bewust ruimte vrijmaakt in je agenda?",
+    "kind": "text",
+    "required": false,
+    "active": true
+  },
+  {
+    "id": "toekomst",
+    "number": "11",
+    "label": "Toekomst",
+    "title": "Als jouw kennis van AI geen beperking zou zijn, wat zou je dan willen creëren, veranderen of oplossen binnen jouw onderwijs?",
+    "kind": "text",
+    "required": false,
+    "active": true,
+    "placeholder": "Denk vrij, los van de huidige mogelijkheden."
+  }
+]
